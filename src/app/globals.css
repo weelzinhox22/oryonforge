@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Rajdhani:wght@600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  /* === ORYON FORGE DESIGN TOKENS === */
+  --color-background: #0A0A0F;
+  --color-surface: #111118;
+  --color-card: #1A1A24;
+  --color-card-hover: #1F1F2E;
+  --color-border: #2A2A3A;
+  --color-border-subtle: #1E1E2A;
+
+  /* Neon Green */
+  --color-neon: #00FF87;
+  --color-neon-dim: #00C96A;
+  --color-neon-muted: #00FF8720;
+  --color-neon-glow: #00FF8740;
+
+  /* Text */
+  --color-text-primary: #F0F0F6;
+  --color-text-secondary: #A0A0B8;
+  --color-text-muted: #606070;
+
+  /* Status */
+  --color-warning: #FFB800;
+  --color-danger: #FF4466;
+  --color-info: #4488FF;
+
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Rajdhani', 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0F;
+  color: #F0F0F6;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* === GLASSMORPHISM UTILITIES === */
+.glass-panel {
+  background: rgba(26, 26, 36, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.glass-card {
+  background: rgba(17, 17, 24, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-button {
+  background: rgba(0, 255, 135, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 135, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #111118;
+}
+::-webkit-scrollbar-thumb {
+  background: #2A2A3A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00FF87;
+}
+
+/* === ANIMATIONS === */
+@keyframes pulse-glass {
+  0%, 100% { opacity: 1; border-color: rgba(0, 255, 135, 0.2); }
+  50% { opacity: 0.85; border-color: rgba(0, 255, 135, 0.6); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes count-in {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-pulse-glass {
+  animation: pulse-glass 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out forwards;
+}
+
+.animate-count-in {
+  animation: count-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* === CARD BASE === */
+.card-base {
+  background: #1A1A24;
+  border: 1px solid #2A2A3A;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.card-base:hover {
+  border-color: #3A3A4A;
+}
+
+/* === CARD SELECTED === */
+.card-selected {
+  background: rgba(0, 255, 135, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 135, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* === SAFE AREA === */
+.safe-bottom {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+/* === GRADIENT SURFACE === */
+.gradient-surface {
+  background: linear-gradient(145deg, #1A1A24 0%, #141420 100%);
+}
+
+/* === INPUT BASE === */
+.input-base {
+  background: #111118;
+  border: 1px solid #2A2A3A;
+  border-radius: 10px;
+  color: #F0F0F6;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-base:focus {
+  outline: none;
+  border-color: #00FF87;
+  box-shadow: 0 0 0 3px rgba(0, 255, 135, 0.12);
+}
+
+.input-base::placeholder {
+  color: #606070;
+}
